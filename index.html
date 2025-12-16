@@ -845,7 +845,7 @@
 
             <!-- Enhanced Filter and Search - Mobile Responsive -->
             <div class="card-premium p-4 md:p-8 mb-6 md:mb-8">
-                <h3 class="text-lg md:text-xl font-bold text-gray-900 dark:text-white mb-4 md:mb-6">البحث والفلترة</h3>
+                <h3 class="text-lg md:text-xl font-bold text-gray-900 dark:text-white mb-4 md:mb-6">البحث والفلترة المتقدمة</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
                     <div class="sm:col-span-2 lg:col-span-1">
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 md:mb-3">البحث في المشاريع</label>
@@ -1038,6 +1038,42 @@
                             </button>
                         </div>
                     </div>
+
+                    <!-- Advanced Search for Companies -->
+                    <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700 rounded-xl p-4 mb-6">
+                        <h4 class="text-lg font-bold text-blue-900 dark:text-blue-300 mb-4">
+                            <i class="fas fa-search ml-2"></i>
+                            البحث المتقدم في الشركات
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-blue-700 dark:text-blue-300 mb-2">اسم الشركة</label>
+                                <input type="text" id="searchCompanyName" placeholder="ابحث باسم الشركة..." class="w-full px-3 py-2 text-base border border-blue-300 dark:border-blue-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-blue-700 dark:text-blue-300 mb-2">رقم الفاتورة</label>
+                                <input type="text" id="searchInvoiceNumber" placeholder="رقم الفاتورة..." class="w-full px-3 py-2 text-base border border-blue-300 dark:border-blue-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-blue-700 dark:text-blue-300 mb-2">نوع الشركة</label>
+                                <select id="filterCompanyType" class="w-full px-3 py-2 text-base border border-blue-300 dark:border-blue-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                                    <option value="">جميع الأنواع</option>
+                                    <option value="withTax">مع ضريبة</option>
+                                    <option value="withoutTax">بدون ضريبة</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-blue-700 dark:text-blue-300 mb-2">ترتيب النتائج</label>
+                                <select id="sortCompanies" class="w-full px-3 py-2 text-base border border-blue-300 dark:border-blue-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                                    <option value="name">حسب الاسم</option>
+                                    <option value="date">حسب التاريخ</option>
+                                    <option value="amount">حسب المبلغ</option>
+                                    <option value="invoice">حسب رقم الفاتورة</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
                     <div id="companiesList" class="space-y-4 md:space-y-6">
                         <!-- Companies will be rendered here -->
                     </div>
@@ -1045,13 +1081,73 @@
 
                 <!-- Contractors Tab -->
                 <div id="contractorsTab" class="tab-content hidden p-4 md:p-8">
-                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-6 md:mb-8 gap-4">
+                    <div class="flex flex-col lg:flex-row lg:justify-between lg:items-center mb-6 md:mb-8 gap-4">
                         <h3 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">إدارة المقاولين</h3>
-                        <button id="addContractorBtn" class="btn-premium text-white px-4 md:px-6 py-2 md:py-3 rounded-xl transition-all duration-300 text-sm md:text-base w-full sm:w-auto">
-                            <i class="fas fa-plus ml-2"></i>
-                            إضافة مقاول
-                        </button>
+                        <div class="flex flex-col sm:flex-row gap-2 sm:space-x-reverse sm:space-x-3">
+                            <button id="importContractorsExcelBtn" class="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white px-4 md:px-6 py-2 md:py-3 rounded-xl transition-all duration-300 shadow-lg text-sm md:text-base">
+                                <i class="fas fa-file-import ml-2"></i>
+                                استيراد Excel
+                            </button>
+                            <button id="downloadContractorsTemplateBtn" class="bg-gradient-to-r from-gray-500 to-gray-600 hover:from-gray-600 hover:to-gray-700 text-white px-4 md:px-6 py-2 md:py-3 rounded-xl transition-all duration-300 shadow-lg text-sm md:text-base">
+                                <i class="fas fa-download ml-2"></i>
+                                تحميل النموذج
+                            </button>
+                            <button id="addContractorBtn" class="btn-premium text-white px-4 md:px-6 py-2 md:py-3 rounded-xl transition-all duration-300 text-sm md:text-base">
+                                <i class="fas fa-plus ml-2"></i>
+                                إضافة مقاول
+                            </button>
+                        </div>
                     </div>
+
+                    <!-- Advanced Search for Contractors -->
+                    <div class="bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-700 rounded-xl p-4 mb-6">
+                        <h4 class="text-lg font-bold text-orange-900 dark:text-orange-300 mb-4">
+                            <i class="fas fa-search ml-2"></i>
+                            البحث المتقدم في المقاولين
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-orange-700 dark:text-orange-300 mb-2">اسم المقاول</label>
+                                <input type="text" id="searchContractorName" placeholder="ابحث باسم المقاول..." class="w-full px-3 py-2 text-base border border-orange-300 dark:border-orange-600 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-orange-700 dark:text-orange-300 mb-2">نوع المقاول</label>
+                                <select id="filterContractorType" class="w-full px-3 py-2 text-base border border-orange-300 dark:border-orange-600 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                                    <option value="">جميع الأنواع</option>
+                                    <option value="حداد">حداد</option>
+                                    <option value="نجار">نجار</option>
+                                    <option value="سباك">سباك</option>
+                                    <option value="كهربائي">كهربائي</option>
+                                    <option value="دهان">دهان</option>
+                                    <option value="بناء">بناء</option>
+                                    <option value="بلاط">بلاط</option>
+                                    <option value="جبس">جبس</option>
+                                    <option value="تكييف">تكييف</option>
+                                    <option value="عزل">عزل</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-orange-700 dark:text-orange-300 mb-2">طريقة الحساب</label>
+                                <select id="filterContractorPayment" class="w-full px-3 py-2 text-base border border-orange-300 dark:border-orange-600 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                                    <option value="">جميع الطرق</option>
+                                    <option value="daily">باليوم</option>
+                                    <option value="meter">بالمتر المربع</option>
+                                    <option value="fixed">مقطوعية</option>
+                                    <option value="unit">بالوحدة</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-orange-700 dark:text-orange-300 mb-2">ترتيب النتائج</label>
+                                <select id="sortContractors" class="w-full px-3 py-2 text-base border border-orange-300 dark:border-orange-600 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                                    <option value="name">حسب الاسم</option>
+                                    <option value="type">حسب النوع</option>
+                                    <option value="rate">حسب السعر</option>
+                                    <option value="total">حسب الإجمالي</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
                     <div id="contractorsList" class="space-y-4 md:space-y-6">
                         <!-- Contractors will be rendered here -->
                     </div>
@@ -1059,13 +1155,70 @@
 
                 <!-- Workers Tab -->
                 <div id="workersTab" class="tab-content hidden p-4 md:p-8">
-                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-6 md:mb-8 gap-4">
+                    <div class="flex flex-col lg:flex-row lg:justify-between lg:items-center mb-6 md:mb-8 gap-4">
                         <h3 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">إدارة العمال</h3>
-                        <button id="addWorkerBtn" class="btn-premium text-white px-4 md:px-6 py-2 md:py-3 rounded-xl transition-all duration-300 text-sm md:text-base w-full sm:w-auto">
-                            <i class="fas fa-plus ml-2"></i>
-                            إضافة عامل
-                        </button>
+                        <div class="flex flex-col sm:flex-row gap-2 sm:space-x-reverse sm:space-x-3">
+                            <button id="importWorkersExcelBtn" class="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white px-4 md:px-6 py-2 md:py-3 rounded-xl transition-all duration-300 shadow-lg text-sm md:text-base">
+                                <i class="fas fa-file-import ml-2"></i>
+                                استيراد Excel
+                            </button>
+                            <button id="downloadWorkersTemplateBtn" class="bg-gradient-to-r from-gray-500 to-gray-600 hover:from-gray-600 hover:to-gray-700 text-white px-4 md:px-6 py-2 md:py-3 rounded-xl transition-all duration-300 shadow-lg text-sm md:text-base">
+                                <i class="fas fa-download ml-2"></i>
+                                تحميل النموذج
+                            </button>
+                            <button id="addWorkerBtn" class="btn-premium text-white px-4 md:px-6 py-2 md:py-3 rounded-xl transition-all duration-300 text-sm md:text-base">
+                                <i class="fas fa-plus ml-2"></i>
+                                إضافة عامل
+                            </button>
+                        </div>
                     </div>
+
+                    <!-- Advanced Search for Workers -->
+                    <div class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-700 rounded-xl p-4 mb-6">
+                        <h4 class="text-lg font-bold text-green-900 dark:text-green-300 mb-4">
+                            <i class="fas fa-search ml-2"></i>
+                            البحث المتقدم في العمال
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-green-700 dark:text-green-300 mb-2">اسم العامل</label>
+                                <input type="text" id="searchWorkerName" placeholder="ابحث باسم العامل..." class="w-full px-3 py-2 text-base border border-green-300 dark:border-green-600 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-green-700 dark:text-green-300 mb-2">التخصص</label>
+                                <select id="filterWorkerSpecialty" class="w-full px-3 py-2 text-base border border-green-300 dark:border-green-600 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                                    <option value="">جميع التخصصات</option>
+                                    <option value="عام">عامل عام</option>
+                                    <option value="بناء">بناء</option>
+                                    <option value="كهرباء">كهرباء</option>
+                                    <option value="سباكة">سباكة</option>
+                                    <option value="دهان">دهان</option>
+                                    <option value="نجارة">نجارة</option>
+                                    <option value="حدادة">حدادة</option>
+                                    <option value="نظافة">نظافة</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-green-700 dark:text-green-300 mb-2">حالة العمل</label>
+                                <select id="filterWorkerStatus" class="w-full px-3 py-2 text-base border border-green-300 dark:border-green-600 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                                    <option value="">جميع الحالات</option>
+                                    <option value="active">لا يزال يعمل</option>
+                                    <option value="finished">انتهى من العمل</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-green-700 dark:text-green-300 mb-2">ترتيب النتائج</label>
+                                <select id="sortWorkers" class="w-full px-3 py-2 text-base border border-green-300 dark:border-green-600 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                                    <option value="name">حسب الاسم</option>
+                                    <option value="specialty">حسب التخصص</option>
+                                    <option value="rate">حسب الأجر اليومي</option>
+                                    <option value="days">حسب عدد الأيام</option>
+                                    <option value="total">حسب الإجمالي</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
                     <div id="workersList" class="space-y-4 md:space-y-6">
                         <!-- Workers will be rendered here -->
                     </div>
@@ -1507,6 +1660,130 @@
         </div>
     </div>
 
+    <!-- Excel Import Modal for Contractors -->
+    <div id="contractorsExcelImportModal" class="fixed inset-0 bg-black bg-opacity-50 modal-enhanced hidden items-center justify-center z-50 p-4">
+        <div class="modal-content-enhanced max-w-2xl w-full p-6 md:p-10 mobile-scroll max-h-screen overflow-y-auto">
+            <div class="flex justify-between items-center mb-6 md:mb-10">
+                <h3 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">استيراد بيانات المقاولين من Excel</h3>
+                <button id="closeContractorsExcelModal" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-2 md:p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-all">
+                    <i class="fas fa-times text-xl md:text-2xl"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-6 md:space-y-8">
+                <div class="bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-700 rounded-2xl p-4 md:p-6">
+                    <h4 class="text-lg md:text-xl font-bold text-orange-900 dark:text-orange-300 mb-4">
+                        <i class="fas fa-info-circle ml-2"></i>
+                        تعليمات استيراد المقاولين
+                    </h4>
+                    <ul class="space-y-2 text-orange-800 dark:text-orange-300 text-sm md:text-base">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle mt-1 ml-2"></i>
+                            قم بتحميل نموذج المقاولين وملء البيانات المطلوبة
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle mt-1 ml-2"></i>
+                            تأكد من ملء: اسم المقاول، النوع، طريقة الحساب، السعر، الكمية
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle mt-1 ml-2"></i>
+                            لا تغير أسماء الأعمدة في الملف
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle mt-1 ml-2"></i>
+                            احفظ الملف بصيغة Excel (.xlsx)
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="file-upload-area p-6 md:p-8 text-center" id="contractorsDropZone">
+                    <i class="fas fa-cloud-upload-alt text-5xl md:text-6xl text-orange-500 mb-4"></i>
+                    <h4 class="text-lg md:text-xl font-bold text-gray-900 dark:text-white mb-2">اختر ملف المقاولين أو اسحبه هنا</h4>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4 text-sm md:text-base">يدعم النظام ملفات .xlsx</p>
+                    <button type="button" id="selectContractorsFileBtn" class="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-6 py-3 rounded-xl transition-all duration-300 text-sm md:text-base">
+                        <i class="fas fa-folder-open ml-2"></i>
+                        اختيار ملف المقاولين
+                    </button>
+                    <input type="file" id="contractorsFileInput" accept=".xlsx,.xls" class="hidden">
+                </div>
+
+                <div id="contractorsFilePreview" class="hidden bg-gray-50 dark:bg-gray-700 rounded-2xl p-4 md:p-6">
+                    <h4 class="text-base md:text-lg font-bold text-gray-900 dark:text-white mb-4">معاينة بيانات المقاولين</h4>
+                    <div id="contractorsPreviewTable" class="overflow-x-auto mobile-scroll"></div>
+                    <div class="flex flex-col sm:flex-row justify-between items-center mt-6 gap-4">
+                        <span id="contractorsRecordCount" class="text-sm text-gray-600 dark:text-gray-400"></span>
+                        <button id="importContractorsBtn" class="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-6 py-3 rounded-xl transition-all duration-300 text-sm md:text-base w-full sm:w-auto">
+                            <i class="fas fa-upload ml-2"></i>
+                            استيراد المقاولين
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Excel Import Modal for Workers -->
+    <div id="workersExcelImportModal" class="fixed inset-0 bg-black bg-opacity-50 modal-enhanced hidden items-center justify-center z-50 p-4">
+        <div class="modal-content-enhanced max-w-2xl w-full p-6 md:p-10 mobile-scroll max-h-screen overflow-y-auto">
+            <div class="flex justify-between items-center mb-6 md:mb-10">
+                <h3 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">استيراد بيانات العمال من Excel</h3>
+                <button id="closeWorkersExcelModal" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-2 md:p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-all">
+                    <i class="fas fa-times text-xl md:text-2xl"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-6 md:space-y-8">
+                <div class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-700 rounded-2xl p-4 md:p-6">
+                    <h4 class="text-lg md:text-xl font-bold text-green-900 dark:text-green-300 mb-4">
+                        <i class="fas fa-info-circle ml-2"></i>
+                        تعليمات استيراد العمال
+                    </h4>
+                    <ul class="space-y-2 text-green-800 dark:text-green-300 text-sm md:text-base">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle mt-1 ml-2"></i>
+                            قم بتحميل نموذج العمال وملء البيانات المطلوبة
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle mt-1 ml-2"></i>
+                            تأكد من ملء: اسم العامل، التخصص، الأجر اليومي، تاريخ البداية، تاريخ النهاية
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle mt-1 ml-2"></i>
+                            لا تغير أسماء الأعمدة في الملف
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle mt-1 ml-2"></i>
+                            احفظ الملف بصيغة Excel (.xlsx)
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="file-upload-area p-6 md:p-8 text-center" id="workersDropZone">
+                    <i class="fas fa-cloud-upload-alt text-5xl md:text-6xl text-green-500 mb-4"></i>
+                    <h4 class="text-lg md:text-xl font-bold text-gray-900 dark:text-white mb-2">اختر ملف العمال أو اسحبه هنا</h4>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4 text-sm md:text-base">يدعم النظام ملفات .xlsx</p>
+                    <button type="button" id="selectWorkersFileBtn" class="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-6 py-3 rounded-xl transition-all duration-300 text-sm md:text-base">
+                        <i class="fas fa-folder-open ml-2"></i>
+                        اختيار ملف العمال
+                    </button>
+                    <input type="file" id="workersFileInput" accept=".xlsx,.xls" class="hidden">
+                </div>
+
+                <div id="workersFilePreview" class="hidden bg-gray-50 dark:bg-gray-700 rounded-2xl p-4 md:p-6">
+                    <h4 class="text-base md:text-lg font-bold text-gray-900 dark:text-white mb-4">معاينة بيانات العمال</h4>
+                    <div id="workersPreviewTable" class="overflow-x-auto mobile-scroll"></div>
+                    <div class="flex flex-col sm:flex-row justify-between items-center mt-6 gap-4">
+                        <span id="workersRecordCount" class="text-sm text-gray-600 dark:text-gray-400"></span>
+                        <button id="importWorkersBtn" class="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-6 py-3 rounded-xl transition-all duration-300 text-sm md:text-base w-full sm:w-auto">
+                            <i class="fas fa-upload ml-2"></i>
+                            استيراد العمال
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         // Dark mode detection and setup
         if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -1524,6 +1801,8 @@
         let projects = [];
         let currentProjectId = null;
         let excelData = null;
+        let contractorsExcelData = null;
+        let workersExcelData = null;
         let fullProjectData = null;
         let navigationHistory = [];
         let currentView = '';
@@ -2445,6 +2724,37 @@
             return stats;
         }
 
+        // Advanced Search Functions
+        function applyAdvancedSearch() {
+            // Search in companies
+            const searchCompanyName = document.getElementById('searchCompanyName')?.value.toLowerCase() || '';
+            const searchInvoiceNumber = document.getElementById('searchInvoiceNumber')?.value.toLowerCase() || '';
+            const filterCompanyType = document.getElementById('filterCompanyType')?.value || '';
+            const sortCompanies = document.getElementById('sortCompanies')?.value || 'name';
+
+            // Search in contractors
+            const searchContractorName = document.getElementById('searchContractorName')?.value.toLowerCase() || '';
+            const filterContractorType = document.getElementById('filterContractorType')?.value || '';
+            const filterContractorPayment = document.getElementById('filterContractorPayment')?.value || '';
+            const sortContractors = document.getElementById('sortContractors')?.value || 'name';
+
+            // Search in workers
+            const searchWorkerName = document.getElementById('searchWorkerName')?.value.toLowerCase() || '';
+            const filterWorkerSpecialty = document.getElementById('filterWorkerSpecialty')?.value || '';
+            const filterWorkerStatus = document.getElementById('filterWorkerStatus')?.value || '';
+            const sortWorkers = document.getElementById('sortWorkers')?.value || 'name';
+
+            // Re-render the current tab with filters
+            const activeTab = document.querySelector('.tab-btn.active').dataset.tab;
+            if (activeTab === 'companies') {
+                renderCompanies();
+            } else if (activeTab === 'contractors') {
+                renderContractors();
+            } else if (activeTab === 'workers') {
+                renderWorkers();
+            }
+        }
+
         // Render Functions
         function renderDashboard() {
             const stats = calculateDashboardStats();
@@ -2716,8 +3026,48 @@
         function renderCompanies() {
             const project = getProject(currentProjectId);
             const list = document.getElementById('companiesList');
+            let companies = project.companies || [];
             
-            if (!project.companies || project.companies.length === 0) {
+            // Apply advanced search filters
+            const searchName = document.getElementById('searchCompanyName')?.value.toLowerCase() || '';
+            const searchInvoice = document.getElementById('searchInvoiceNumber')?.value.toLowerCase() || '';
+            const filterType = document.getElementById('filterCompanyType')?.value || '';
+            const sortBy = document.getElementById('sortCompanies')?.value || 'name';
+
+            // Filter companies
+            if (searchName) {
+                companies = companies.filter(company => 
+                    company.name.toLowerCase().includes(searchName)
+                );
+            }
+            
+            if (searchInvoice) {
+                companies = companies.filter(company => 
+                    (company.invoiceNumber || '').toLowerCase().includes(searchInvoice)
+                );
+            }
+            
+            if (filterType) {
+                companies = companies.filter(company => company.type === filterType);
+            }
+
+            // Sort companies
+            companies.sort((a, b) => {
+                switch (sortBy) {
+                    case 'name':
+                        return a.name.localeCompare(b.name, 'ar');
+                    case 'date':
+                        return new Date(a.date) - new Date(b.date);
+                    case 'amount':
+                        return (parseFloat(b.amount) || 0) - (parseFloat(a.amount) || 0);
+                    case 'invoice':
+                        return (a.invoiceNumber || '').localeCompare(b.invoiceNumber || '', 'ar');
+                    default:
+                        return 0;
+                }
+            });
+            
+            if (companies.length === 0) {
                 list.innerHTML = `
                     <div class="text-center py-12 md:py-16 text-gray-500 dark:text-gray-400">
                         <i class="fas fa-building text-4xl md:text-6xl mb-4 md:mb-6 text-primary-300"></i>
@@ -2738,11 +3088,18 @@
                 return;
             }
 
-            list.innerHTML = project.companies.map((company, index) => {
+            list.innerHTML = companies.map((company, originalIndex) => {
                 const amount = parseFloat(company.amount) || 0;
                 const taxRate = parseFloat(company.taxRate) || 0;
                 const taxAmount = company.type === 'withTax' ? amount * (taxRate / 100) : 0;
                 const totalAmount = amount + taxAmount;
+                
+                // Find original index in the project's companies array
+                const actualIndex = project.companies.findIndex(c => 
+                    c.name === company.name && 
+                    c.invoiceNumber === company.invoiceNumber && 
+                    c.date === company.date
+                );
 
                 return `
                     <div class="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-xl md:rounded-2xl p-4 md:p-8 border-2 border-blue-200 dark:border-blue-700 hover:shadow-lg transition-all duration-300 group">
@@ -2781,10 +3138,10 @@
                                 </div>
                             </div>
                             <div class="action-btn-group">
-                                <button class="action-btn action-btn-edit tooltip" onclick="editCompany(${index})" data-tooltip="تعديل الشركة">
+                                <button class="action-btn action-btn-edit tooltip" onclick="editCompany(${actualIndex})" data-tooltip="تعديل الشركة">
                                     <i class="fas fa-edit text-sm md:text-lg"></i>
                                 </button>
-                                <button class="action-btn action-btn-delete tooltip" onclick="removeCompany(${index})" data-tooltip="حذف الشركة">
+                                <button class="action-btn action-btn-delete tooltip" onclick="removeCompany(${actualIndex})" data-tooltip="حذف الشركة">
                                     <i class="fas fa-trash text-sm md:text-lg"></i>
                                 </button>
                             </div>
@@ -2797,23 +3154,69 @@
         function renderContractors() {
             const project = getProject(currentProjectId);
             const list = document.getElementById('contractorsList');
+            let contractors = project.contractors || [];
             
-            if (!project.contractors || project.contractors.length === 0) {
+            // Apply advanced search filters
+            const searchName = document.getElementById('searchContractorName')?.value.toLowerCase() || '';
+            const filterType = document.getElementById('filterContractorType')?.value || '';
+            const filterPayment = document.getElementById('filterContractorPayment')?.value || '';
+            const sortBy = document.getElementById('sortContractors')?.value || 'name';
+
+            // Filter contractors
+            if (searchName) {
+                contractors = contractors.filter(contractor => 
+                    contractor.name.toLowerCase().includes(searchName)
+                );
+            }
+            
+            if (filterType) {
+                contractors = contractors.filter(contractor => contractor.type === filterType);
+            }
+            
+            if (filterPayment) {
+                contractors = contractors.filter(contractor => contractor.paymentMethod === filterPayment);
+            }
+
+            // Sort contractors
+            contractors.sort((a, b) => {
+                switch (sortBy) {
+                    case 'name':
+                        return a.name.localeCompare(b.name, 'ar');
+                    case 'type':
+                        return a.type.localeCompare(b.type, 'ar');
+                    case 'rate':
+                        return (parseFloat(b.rate) || 0) - (parseFloat(a.rate) || 0);
+                    case 'total':
+                        const totalA = (parseFloat(a.rate) || 0) * (parseFloat(a.quantity) || 0);
+                        const totalB = (parseFloat(b.rate) || 0) * (parseFloat(b.quantity) || 0);
+                        return totalB - totalA;
+                    default:
+                        return 0;
+                }
+            });
+            
+            if (contractors.length === 0) {
                 list.innerHTML = `
                     <div class="text-center py-12 md:py-16 text-gray-500 dark:text-gray-400">
                         <i class="fas fa-tools text-4xl md:text-6xl mb-4 md:mb-6 text-primary-300"></i>
                         <p class="text-lg md:text-2xl font-bold mb-3 md:mb-4">لا توجد مقاولون مضافون</p>
                         <p class="text-sm md:text-lg mb-4 md:mb-6">ابدأ بإضافة المقاولين وتفاصيل أعمالهم</p>
-                        <button onclick="document.getElementById('addContractorBtn').click()" class="btn-premium text-white px-6 md:px-8 py-3 md:py-4 rounded-xl md:rounded-2xl text-sm md:text-lg">
-                            <i class="fas fa-plus ml-2 md:ml-3"></i>
-                            إضافة المقاول الأول
-                        </button>
+                        <div class="flex flex-col sm:flex-row justify-center gap-3 sm:space-x-reverse sm:space-x-4">
+                            <button onclick="document.getElementById('addContractorBtn').click()" class="btn-premium text-white px-6 md:px-8 py-3 md:py-4 rounded-xl md:rounded-2xl text-sm md:text-lg">
+                                <i class="fas fa-plus ml-2 md:ml-3"></i>
+                                إضافة المقاول الأول
+                            </button>
+                            <button onclick="document.getElementById('importContractorsExcelBtn').click()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 md:px-8 py-3 md:py-4 rounded-xl md:rounded-2xl text-sm md:text-lg transition-all">
+                                <i class="fas fa-file-import ml-2 md:ml-3"></i>
+                                استيراد من Excel
+                            </button>
+                        </div>
                     </div>
                 `;
                 return;
             }
 
-            list.innerHTML = project.contractors.map((contractor, index) => {
+            list.innerHTML = contractors.map((contractor, originalIndex) => {
                 const rate = parseFloat(contractor.rate) || 0;
                 const quantity = parseFloat(contractor.quantity) || 0;
                 const total = rate * quantity;
@@ -2837,6 +3240,13 @@
                     'تكييف': 'fas fa-snowflake',
                     'عزل': 'fas fa-shield-alt'
                 };
+
+                // Find original index in the project's contractors array
+                const actualIndex = project.contractors.findIndex(c => 
+                    c.name === contractor.name && 
+                    c.type === contractor.type && 
+                    c.rate === contractor.rate
+                );
 
                 return `
                     <div class="bg-gradient-to-r from-orange-50 to-yellow-50 dark:from-orange-900/20 dark:to-yellow-900/20 rounded-xl md:rounded-2xl p-4 md:p-8 border-2 border-orange-200 dark:border-orange-700 hover:shadow-lg transition-all duration-300 group">
@@ -2868,10 +3278,10 @@
                                 </div>
                             </div>
                             <div class="action-btn-group">
-                                <button class="action-btn action-btn-edit tooltip" onclick="editContractor(${index})" data-tooltip="تعديل المقاول">
+                                <button class="action-btn action-btn-edit tooltip" onclick="editContractor(${actualIndex})" data-tooltip="تعديل المقاول">
                                     <i class="fas fa-edit text-sm md:text-lg"></i>
                                 </button>
-                                <button class="action-btn action-btn-delete tooltip" onclick="removeContractor(${index})" data-tooltip="حذف المقاول">
+                                <button class="action-btn action-btn-delete tooltip" onclick="removeContractor(${actualIndex})" data-tooltip="حذف المقاول">
                                     <i class="fas fa-trash text-sm md:text-lg"></i>
                                 </button>
                             </div>
@@ -2884,23 +3294,77 @@
         function renderWorkers() {
             const project = getProject(currentProjectId);
             const list = document.getElementById('workersList');
+            let workers = project.workers || [];
             
-            if (!project.workers || project.workers.length === 0) {
+            // Apply advanced search filters
+            const searchName = document.getElementById('searchWorkerName')?.value.toLowerCase() || '';
+            const filterSpecialty = document.getElementById('filterWorkerSpecialty')?.value || '';
+            const filterStatus = document.getElementById('filterWorkerStatus')?.value || '';
+            const sortBy = document.getElementById('sortWorkers')?.value || 'name';
+
+            // Filter workers
+            if (searchName) {
+                workers = workers.filter(worker => 
+                    worker.name.toLowerCase().includes(searchName)
+                );
+            }
+            
+            if (filterSpecialty) {
+                workers = workers.filter(worker => worker.specialty === filterSpecialty);
+            }
+            
+            if (filterStatus) {
+                if (filterStatus === 'active') {
+                    workers = workers.filter(worker => !worker.endDate);
+                } else if (filterStatus === 'finished') {
+                    workers = workers.filter(worker => worker.endDate);
+                }
+            }
+
+            // Sort workers
+            workers.sort((a, b) => {
+                switch (sortBy) {
+                    case 'name':
+                        return a.name.localeCompare(b.name, 'ar');
+                    case 'specialty':
+                        return a.specialty.localeCompare(b.specialty, 'ar');
+                    case 'rate':
+                        return (parseFloat(b.dailyRate) || 0) - (parseFloat(a.dailyRate) || 0);
+                    case 'days':
+                        const daysA = calculateDays(a.startDate, a.endDate);
+                        const daysB = calculateDays(b.startDate, b.endDate);
+                        return daysB - daysA;
+                    case 'total':
+                        const totalA = (parseFloat(a.dailyRate) || 0) * calculateDays(a.startDate, a.endDate);
+                        const totalB = (parseFloat(b.dailyRate) || 0) * calculateDays(b.startDate, b.endDate);
+                        return totalB - totalA;
+                    default:
+                        return 0;
+                }
+            });
+            
+            if (workers.length === 0) {
                 list.innerHTML = `
                     <div class="text-center py-12 md:py-16 text-gray-500 dark:text-gray-400">
                         <i class="fas fa-users text-4xl md:text-6xl mb-4 md:mb-6 text-primary-300"></i>
                         <p class="text-lg md:text-2xl font-bold mb-3 md:mb-4">لا توجد عمال مضافون</p>
                         <p class="text-sm md:text-lg mb-4 md:mb-6">ابدأ بإضافة العمال وتفاصيل عملهم</p>
-                        <button onclick="document.getElementById('addWorkerBtn').click()" class="btn-premium text-white px-6 md:px-8 py-3 md:py-4 rounded-xl md:rounded-2xl text-sm md:text-lg">
-                            <i class="fas fa-plus ml-2 md:ml-3"></i>
-                            إضافة العامل الأول
-                        </button>
+                        <div class="flex flex-col sm:flex-row justify-center gap-3 sm:space-x-reverse sm:space-x-4">
+                            <button onclick="document.getElementById('addWorkerBtn').click()" class="btn-premium text-white px-6 md:px-8 py-3 md:py-4 rounded-xl md:rounded-2xl text-sm md:text-lg">
+                                <i class="fas fa-plus ml-2 md:ml-3"></i>
+                                إضافة العامل الأول
+                            </button>
+                            <button onclick="document.getElementById('importWorkersExcelBtn').click()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 md:px-8 py-3 md:py-4 rounded-xl md:rounded-2xl text-sm md:text-lg transition-all">
+                                <i class="fas fa-file-import ml-2 md:ml-3"></i>
+                                استيراد من Excel
+                            </button>
+                        </div>
                     </div>
                 `;
                 return;
             }
 
-            list.innerHTML = project.workers.map((worker, index) => {
+            list.innerHTML = workers.map((worker, originalIndex) => {
                 const dailyRate = parseFloat(worker.dailyRate) || 0;
                 const days = calculateDays(worker.startDate, worker.endDate);
                 const total = dailyRate * days;
@@ -2915,6 +3379,13 @@
                     'حدادة': 'fas fa-hammer',
                     'نظافة': 'fas fa-broom'
                 };
+
+                // Find original index in the project's workers array
+                const actualIndex = project.workers.findIndex(w => 
+                    w.name === worker.name && 
+                    w.startDate === worker.startDate && 
+                    w.dailyRate === worker.dailyRate
+                );
 
                 return `
                     <div class="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-xl md:rounded-2xl p-4 md:p-8 border-2 border-green-200 dark:border-green-700 hover:shadow-lg transition-all duration-300 group">
@@ -2957,10 +3428,10 @@
                                 </div>
                             </div>
                             <div class="action-btn-group">
-                                <button class="action-btn action-btn-edit tooltip" onclick="editWorker(${index})" data-tooltip="تعديل العامل">
+                                <button class="action-btn action-btn-edit tooltip" onclick="editWorker(${actualIndex})" data-tooltip="تعديل العامل">
                                     <i class="fas fa-edit text-sm md:text-lg"></i>
                                 </button>
-                                <button class="action-btn action-btn-delete tooltip" onclick="removeWorker(${index})" data-tooltip="حذف العامل">
+                                <button class="action-btn action-btn-delete tooltip" onclick="removeWorker(${actualIndex})" data-tooltip="حذف العامل">
                                     <i class="fas fa-trash text-sm md:text-lg"></i>
                                 </button>
                             </div>
@@ -3193,6 +3664,72 @@
             showNotification('تم تحميل النموذج بنجاح');
         }
 
+        // Contractors Template Download
+        function downloadContractorsTemplate() {
+            const templateData = [
+                ['اسم المقاول', 'النوع', 'طريقة الحساب', 'السعر', 'الكمية'],
+                ['أحمد محمد - حداد', 'حداد', 'daily', '200', '10'],
+                ['محمد علي - نجار', 'نجار', 'meter', '150', '50'],
+                ['عبدالله أحمد - كهربائي', 'كهربائي', 'fixed', '5000', '1']
+            ];
+
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.aoa_to_sheet(templateData);
+            
+            // Add notes
+            const notes = [
+                [],
+                ['ملاحظات مهمة:'],
+                ['1. النوع: حداد، نجار، سباك، كهربائي، دهان، بناء، بلاط، جبس، تكييف، عزل'],
+                ['2. طريقة الحساب: daily (باليوم)، meter (بالمتر المربع)، fixed (مقطوعية)، unit (بالوحدة)'],
+                ['3. السعر: بالدرهم الإماراتي'],
+                ['4. الكمية: حسب طريقة الحساب (أيام، متر مربع، قطع، وحدات)'],
+                ['5. لا تغير أسماء الأعمدة في الصف الأول'],
+                ['6. احذف الأمثلة وأدخل بياناتك الفعلية']
+            ];
+            
+            templateData.push(...notes);
+            
+            const templateWs = XLSX.utils.aoa_to_sheet(templateData);
+            XLSX.utils.book_append_sheet(wb, templateWs, 'نموذج المقاولين');
+
+            XLSX.writeFile(wb, 'نموذج_استيراد_المقاولين.xlsx');
+            showNotification('تم تحميل نموذج المقاولين بنجاح');
+        }
+
+        // Workers Template Download
+        function downloadWorkersTemplate() {
+            const templateData = [
+                ['اسم العامل', 'التخصص', 'الأجر اليومي', 'تاريخ البداية', 'تاريخ النهاية'],
+                ['عبدالله أحمد', 'بناء', '100', '2024-01-01', '2024-01-31'],
+                ['محمد حسن', 'كهرباء', '120', '2024-02-01', '2024-02-28'],
+                ['علي محمود', 'سباكة', '110', '2024-01-15', '']
+            ];
+
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.aoa_to_sheet(templateData);
+            
+            // Add notes
+            const notes = [
+                [],
+                ['ملاحظات مهمة:'],
+                ['1. التخصص: عام، بناء، كهرباء، سباكة، دهان، نجارة، حدادة، نظافة'],
+                ['2. الأجر اليومي: بالدرهم الإماراتي'],
+                ['3. التاريخ: استخدم الصيغة YYYY-MM-DD'],
+                ['4. تاريخ النهاية: اتركه فارغاً إذا كان العامل لا يزال يعمل'],
+                ['5. لا تغير أسماء الأعمدة في الصف الأول'],
+                ['6. احذف الأمثلة وأدخل بياناتك الفعلية']
+            ];
+            
+            templateData.push(...notes);
+            
+            const templateWs = XLSX.utils.aoa_to_sheet(templateData);
+            XLSX.utils.book_append_sheet(wb, templateWs, 'نموذج العمال');
+
+            XLSX.writeFile(wb, 'نموذج_استيراد_العمال.xlsx');
+            showNotification('تم تحميل نموذج العمال بنجاح');
+        }
+
         // Full Project Template Download
         function downloadProjectTemplate() {
             const wb = XLSX.utils.book_new();
@@ -3327,7 +3864,7 @@
                             type: row[2]?.toString().trim() || 'withoutTax',
                             amount: parseFloat(row[3]) || 0,
                             taxRate: parseFloat(row[4]) || 0,
-                            date: row[5] ? new Date(row[5]).toISOString().split('T')[0] : new Date().toISOString().split('T')[0]
+                                                        date: row[5] ? new Date(row[5]).toISOString().split('T')[0] : new Date().toISOString().split('T')[0]
                         };
                         
                         if (company.name && company.amount > 0) {
@@ -3346,6 +3883,148 @@
                 } catch (error) {
                     console.error('Error processing file:', error);
                     showNotification('خطأ في معالجة الملف. تأكد من صيغة الملف', 'error');
+                }
+            };
+            
+            reader.readAsBinaryString(file);
+        }
+
+        // Process Contractors Excel File
+        function processContractorsExcelFile(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = e.target.result;
+                    const workbook = XLSX.read(data, { type: 'binary' });
+                    const firstSheetName = workbook.SheetNames[0];
+                    const worksheet = workbook.Sheets[firstSheetName];
+                    const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+                    
+                    if (jsonData.length < 2) {
+                        showNotification('الملف فارغ أو لا يحتوي على بيانات صالحة', 'error');
+                        return;
+                    }
+                    
+                    // Validate headers
+                    const expectedHeaders = ['اسم المقاول', 'النوع', 'طريقة الحساب', 'السعر', 'الكمية'];
+                    const headers = jsonData[0];
+                    
+                    let isValidFormat = true;
+                    expectedHeaders.forEach((header, index) => {
+                        if (headers[index] !== header) {
+                            isValidFormat = false;
+                        }
+                    });
+                    
+                    if (!isValidFormat) {
+                        showNotification('صيغة الملف غير صحيحة. يرجى استخدام نموذج المقاولين', 'error');
+                        return;
+                    }
+                    
+                    // Process data
+                    const contractors = [];
+                    for (let i = 1; i < jsonData.length; i++) {
+                        const row = jsonData[i];
+                        
+                        // Skip empty rows or notes
+                        if (!row[0] || typeof row[0] !== 'string' || row[0].trim() === '') continue;
+                        if (row[0].includes('ملاحظات') || row[0].includes('.')) continue;
+                        
+                        const contractor = {
+                            name: row[0]?.toString().trim(),
+                            type: row[1]?.toString().trim() || 'عام',
+                            paymentMethod: row[2]?.toString().trim() || 'daily',
+                            rate: parseFloat(row[3]) || 0,
+                            quantity: parseFloat(row[4]) || 0
+                        };
+                        
+                        if (contractor.name && contractor.rate > 0 && contractor.quantity > 0) {
+                            contractors.push(contractor);
+                        }
+                    }
+                    
+                    if (contractors.length === 0) {
+                        showNotification('لم يتم العثور على بيانات صالحة في الملف', 'error');
+                        return;
+                    }
+                    
+                    contractorsExcelData = contractors;
+                    displayContractorsPreview(contractors);
+                    
+                } catch (error) {
+                    console.error('Error processing contractors file:', error);
+                    showNotification('خطأ في معالجة ملف المقاولين. تأكد من صيغة الملف', 'error');
+                }
+            };
+            
+            reader.readAsBinaryString(file);
+        }
+
+        // Process Workers Excel File
+        function processWorkersExcelFile(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = e.target.result;
+                    const workbook = XLSX.read(data, { type: 'binary' });
+                    const firstSheetName = workbook.SheetNames[0];
+                    const worksheet = workbook.Sheets[firstSheetName];
+                    const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+                    
+                    if (jsonData.length < 2) {
+                        showNotification('الملف فارغ أو لا يحتوي على بيانات صالحة', 'error');
+                        return;
+                    }
+                    
+                    // Validate headers
+                    const expectedHeaders = ['اسم العامل', 'التخصص', 'الأجر اليومي', 'تاريخ البداية', 'تاريخ النهاية'];
+                    const headers = jsonData[0];
+                    
+                    let isValidFormat = true;
+                    expectedHeaders.forEach((header, index) => {
+                        if (headers[index] !== header) {
+                            isValidFormat = false;
+                        }
+                    });
+                    
+                    if (!isValidFormat) {
+                        showNotification('صيغة الملف غير صحيحة. يرجى استخدام نموذج العمال', 'error');
+                        return;
+                    }
+                    
+                    // Process data
+                    const workers = [];
+                    for (let i = 1; i < jsonData.length; i++) {
+                        const row = jsonData[i];
+                        
+                        // Skip empty rows or notes
+                        if (!row[0] || typeof row[0] !== 'string' || row[0].trim() === '') continue;
+                        if (row[0].includes('ملاحظات') || row[0].includes('.')) continue;
+                        
+                        const worker = {
+                            name: row[0]?.toString().trim(),
+                            specialty: row[1]?.toString().trim() || 'عام',
+                            dailyRate: parseFloat(row[2]) || 0,
+                            startDate: row[3] ? new Date(row[3]).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
+                            endDate: row[4] ? new Date(row[4]).toISOString().split('T')[0] : ''
+                        };
+                        
+                        if (worker.name && worker.dailyRate > 0) {
+                            workers.push(worker);
+                        }
+                    }
+                    
+                    if (workers.length === 0) {
+                        showNotification('لم يتم العثور على بيانات صالحة في الملف', 'error');
+                        return;
+                    }
+                    
+                    workersExcelData = workers;
+                    displayWorkersPreview(workers);
+                    
+                } catch (error) {
+                    console.error('Error processing workers file:', error);
+                    showNotification('خطأ في معالجة ملف العمال. تأكد من صيغة الملف', 'error');
                 }
             };
             
@@ -3586,6 +4265,98 @@
             previewDiv.classList.remove('hidden');
         }
 
+        function displayContractorsPreview(contractors) {
+            const previewDiv = document.getElementById('contractorsFilePreview');
+            const tableDiv = document.getElementById('contractorsPreviewTable');
+            const countSpan = document.getElementById('contractorsRecordCount');
+            
+            const paymentMethods = {
+                'daily': 'باليوم',
+                'meter': 'بالمتر المربع',
+                'fixed': 'مقطوعية',
+                'unit': 'بالوحدة'
+            };
+            
+            let tableHTML = `
+                <table class="min-w-full bg-white dark:bg-gray-800 rounded-lg overflow-hidden">
+                    <thead class="bg-orange-500 text-white">
+                        <tr>
+                            <th class="px-2 md:px-4 py-2 md:py-3 text-right text-xs md:text-sm">اسم المقاول</th>
+                            <th class="px-2 md:px-4 py-2 md:py-3 text-right text-xs md:text-sm">النوع</th>
+                            <th class="px-2 md:px-4 py-2 md:py-3 text-right text-xs md:text-sm">طريقة الحساب</th>
+                            <th class="px-2 md:px-4 py-2 md:py-3 text-right text-xs md:text-sm">السعر</th>
+                            <th class="px-2 md:px-4 py-2 md:py-3 text-right text-xs md:text-sm">الكمية</th>
+                            <th class="px-2 md:px-4 py-2 md:py-3 text-right text-xs md:text-sm">الإجمالي</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            contractors.forEach((contractor, index) => {
+                const total = contractor.rate * contractor.quantity;
+                
+                tableHTML += `
+                    <tr class="${index % 2 === 0 ? 'bg-gray-50 dark:bg-gray-700' : 'bg-white dark:bg-gray-800'}">
+                        <td class="px-2 md:px-4 py-2 md:py-3 text-gray-900 dark:text-white text-xs md:text-sm">${contractor.name}</td>
+                        <td class="px-2 md:px-4 py-2 md:py-3 text-gray-900 dark:text-white text-xs md:text-sm">${contractor.type}</td>
+                        <td class="px-2 md:px-4 py-2 md:py-3 text-gray-900 dark:text-white text-xs md:text-sm">${paymentMethods[contractor.paymentMethod] || contractor.paymentMethod}</td>
+                        <td class="px-2 md:px-4 py-2 md:py-3 text-gray-900 dark:text-white text-xs md:text-sm">${formatCurrency(contractor.rate)}</td>
+                        <td class="px-2 md:px-4 py-2 md:py-3 text-gray-900 dark:text-white text-xs md:text-sm">${contractor.quantity}</td>
+                        <td class="px-2 md:px-4 py-2 md:py-3 font-bold text-orange-600 text-xs md:text-sm">${formatCurrency(total)}</td>
+                    </tr>
+                `;
+            });
+            
+            tableHTML += `</tbody></table>`;
+            tableDiv.innerHTML = tableHTML;
+            countSpan.textContent = `تم العثور على ${contractors.length} مقاول للاستيراد`;
+            previewDiv.classList.remove('hidden');
+        }
+
+        function displayWorkersPreview(workers) {
+            const previewDiv = document.getElementById('workersFilePreview');
+            const tableDiv = document.getElementById('workersPreviewTable');
+            const countSpan = document.getElementById('workersRecordCount');
+            
+            let tableHTML = `
+                <table class="min-w-full bg-white dark:bg-gray-800 rounded-lg overflow-hidden">
+                    <thead class="bg-green-500 text-white">
+                        <tr>
+                            <th class="px-2 md:px-4 py-2 md:py-3 text-right text-xs md:text-sm">اسم العامل</th>
+                            <th class="px-2 md:px-4 py-2 md:py-3 text-right text-xs md:text-sm">التخصص</th>
+                            <th class="px-2 md:px-4 py-2 md:py-3 text-right text-xs md:text-sm">الأجر اليومي</th>
+                            <th class="px-2 md:px-4 py-2 md:py-3 text-right text-xs md:text-sm">تاريخ البداية</th>
+                            <th class="px-2 md:px-4 py-2 md:py-3 text-right text-xs md:text-sm">تاريخ النهاية</th>
+                            <th class="px-2 md:px-4 py-2 md:py-3 text-right text-xs md:text-sm">عدد الأيام</th>
+                            <th class="px-2 md:px-4 py-2 md:py-3 text-right text-xs md:text-sm">الإجمالي</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            workers.forEach((worker, index) => {
+                const days = calculateDays(worker.startDate, worker.endDate);
+                const total = worker.dailyRate * days;
+                
+                tableHTML += `
+                    <tr class="${index % 2 === 0 ? 'bg-gray-50 dark:bg-gray-700' : 'bg-white dark:bg-gray-800'}">
+                        <td class="px-2 md:px-4 py-2 md:py-3 text-gray-900 dark:text-white text-xs md:text-sm">${worker.name}</td>
+                        <td class="px-2 md:px-4 py-2 md:py-3 text-gray-900 dark:text-white text-xs md:text-sm">${worker.specialty}</td>
+                        <td class="px-2 md:px-4 py-2 md:py-3 text-gray-900 dark:text-white text-xs md:text-sm">${formatCurrency(worker.dailyRate)}</td>
+                        <td class="px-2 md:px-4 py-2 md:py-3 text-gray-900 dark:text-white text-xs md:text-sm">${new Date(worker.startDate).toLocaleDateString('en-GB')}</td>
+                        <td class="px-2 md:px-4 py-2 md:py-3 text-gray-900 dark:text-white text-xs md:text-sm">${worker.endDate ? new Date(worker.endDate).toLocaleDateString('en-GB') : 'لا يزال يعمل'}</td>
+                        <td class="px-2 md:px-4 py-2 md:py-3 text-gray-900 dark:text-white text-xs md:text-sm">${days} يوم</td>
+                        <td class="px-2 md:px-4 py-2 md:py-3 font-bold text-green-600 text-xs md:text-sm">${formatCurrency(total)}</td>
+                    </tr>
+                `;
+            });
+            
+            tableHTML += `</tbody></table>`;
+            tableDiv.innerHTML = tableHTML;
+            countSpan.textContent = `تم العثور على ${workers.length} عامل للاستيراد`;
+            previewDiv.classList.remove('hidden');
+        }
+
         async function importCompanies() {
             if (!excelData || !currentProjectId) {
                 showNotification('لا توجد بيانات للاستيراد', 'error');
@@ -3614,6 +4385,68 @@
             } catch (error) {
                 console.error('Error importing companies:', error);
                 showNotification('خطأ في استيراد البيانات', 'error');
+            }
+        }
+
+        async function importContractors() {
+            if (!contractorsExcelData || !currentProjectId) {
+                showNotification('لا توجد بيانات للاستيراد', 'error');
+                return;
+            }
+            
+            try {
+                const project = getProject(currentProjectId);
+                if (!project.contractors) project.contractors = [];
+                
+                project.contractors.push(...contractorsExcelData);
+                
+                await updateProject(currentProjectId, { contractors: project.contractors });
+                
+                hideModal('contractorsExcelImportModal');
+                renderContractors();
+                updateProjectSummary();
+                renderDashboard();
+                
+                showNotification(`تم استيراد ${contractorsExcelData.length} مقاول بنجاح`);
+                
+                // Reset
+                contractorsExcelData = null;
+                document.getElementById('contractorsFilePreview').classList.add('hidden');
+                
+            } catch (error) {
+                console.error('Error importing contractors:', error);
+                showNotification('خطأ في استيراد المقاولين', 'error');
+            }
+        }
+
+        async function importWorkers() {
+            if (!workersExcelData || !currentProjectId) {
+                showNotification('لا توجد بيانات للاستيراد', 'error');
+                return;
+            }
+            
+            try {
+                const project = getProject(currentProjectId);
+                if (!project.workers) project.workers = [];
+                
+                project.workers.push(...workersExcelData);
+                
+                await updateProject(currentProjectId, { workers: project.workers });
+                
+                hideModal('workersExcelImportModal');
+                renderWorkers();
+                updateProjectSummary();
+                renderDashboard();
+                
+                showNotification(`تم استيراد ${workersExcelData.length} عامل بنجاح`);
+                
+                // Reset
+                workersExcelData = null;
+                document.getElementById('workersFilePreview').classList.add('hidden');
+                
+            } catch (error) {
+                console.error('Error importing workers:', error);
+                showNotification('خطأ في استيراد العمال', 'error');
             }
         }
 
@@ -3933,6 +4766,100 @@
                 }
             });
 
+            // Contractors Excel Import
+            document.getElementById('importContractorsExcelBtn').addEventListener('click', () => {
+                document.getElementById('contractorsFilePreview').classList.add('hidden');
+                contractorsExcelData = null;
+                showModal('contractorsExcelImportModal');
+            });
+
+            document.getElementById('closeContractorsExcelModal').addEventListener('click', () => hideModal('contractorsExcelImportModal'));
+            
+            document.getElementById('downloadContractorsTemplateBtn').addEventListener('click', downloadContractorsTemplate);
+            
+            document.getElementById('selectContractorsFileBtn').addEventListener('click', () => {
+                document.getElementById('contractorsFileInput').click();
+            });
+            
+            document.getElementById('contractorsFileInput').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    processContractorsExcelFile(file);
+                }
+            });
+            
+            document.getElementById('importContractorsBtn').addEventListener('click', importContractors);
+
+            // Drag and drop for contractors Excel import
+            const contractorsDropZone = document.getElementById('contractorsDropZone');
+            
+            contractorsDropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                contractorsDropZone.classList.add('dragover');
+            });
+            
+            contractorsDropZone.addEventListener('dragleave', (e) => {
+                e.preventDefault();
+                contractorsDropZone.classList.remove('dragover');
+            });
+            
+            contractorsDropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                contractorsDropZone.classList.remove('dragover');
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    processContractorsExcelFile(files[0]);
+                }
+            });
+
+            // Workers Excel Import
+            document.getElementById('importWorkersExcelBtn').addEventListener('click', () => {
+                document.getElementById('workersFilePreview').classList.add('hidden');
+                workersExcelData = null;
+                showModal('workersExcelImportModal');
+            });
+
+            document.getElementById('closeWorkersExcelModal').addEventListener('click', () => hideModal('workersExcelImportModal'));
+            
+            document.getElementById('downloadWorkersTemplateBtn').addEventListener('click', downloadWorkersTemplate);
+            
+            document.getElementById('selectWorkersFileBtn').addEventListener('click', () => {
+                document.getElementById('workersFileInput').click();
+            });
+            
+            document.getElementById('workersFileInput').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    processWorkersExcelFile(file);
+                }
+            });
+            
+            document.getElementById('importWorkersBtn').addEventListener('click', importWorkers);
+
+            // Drag and drop for workers Excel import
+            const workersDropZone = document.getElementById('workersDropZone');
+            
+            workersDropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                workersDropZone.classList.add('dragover');
+            });
+            
+            workersDropZone.addEventListener('dragleave', (e) => {
+                e.preventDefault();
+                workersDropZone.classList.remove('dragover');
+            });
+            
+            workersDropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                workersDropZone.classList.remove('dragover');
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    processWorkersExcelFile(files[0]);
+                }
+            });
+
             // Form change handlers
             document.getElementById('companyType').addEventListener('change', (e) => {
                 const taxDiv = document.getElementById('taxRateDiv');
@@ -3969,6 +4896,24 @@
             ['searchProjects', 'filterStatus', 'sortProjects'].forEach(id => {
                 document.getElementById(id)?.addEventListener('input', renderProjects);
                 document.getElementById(id)?.addEventListener('change', renderProjects);
+            });
+
+            // Advanced search for companies
+            ['searchCompanyName', 'searchInvoiceNumber', 'filterCompanyType', 'sortCompanies'].forEach(id => {
+                document.getElementById(id)?.addEventListener('input', renderCompanies);
+                document.getElementById(id)?.addEventListener('change', renderCompanies);
+            });
+
+            // Advanced search for contractors
+            ['searchContractorName', 'filterContractorType', 'filterContractorPayment', 'sortContractors'].forEach(id => {
+                document.getElementById(id)?.addEventListener('input', renderContractors);
+                document.getElementById(id)?.addEventListener('change', renderContractors);
+            });
+
+            // Advanced search for workers
+            ['searchWorkerName', 'filterWorkerSpecialty', 'filterWorkerStatus', 'sortWorkers'].forEach(id => {
+                document.getElementById(id)?.addEventListener('input', renderWorkers);
+                document.getElementById(id)?.addEventListener('change', renderWorkers);
             });
 
             // Tab functionality
@@ -4185,7 +5130,7 @@
                 
                 // Escape to close modals
                 if (e.key === 'Escape') {
-                    const modals = ['projectModal', 'companyModal', 'contractorModal', 'workerModal', 'excelImportModal', 'navHistoryModal', 'deleteConfirmModal', 'successActionModal'];
+                    const modals = ['projectModal', 'companyModal', 'contractorModal', 'workerModal', 'excelImportModal', 'contractorsExcelImportModal', 'workersExcelImportModal', 'navHistoryModal', 'deleteConfirmModal', 'successActionModal'];
                     modals.forEach(modalId => {
                         const modal = document.getElementById(modalId);
                         if (modal && !modal.classList.contains('hidden')) {
@@ -4213,7 +5158,7 @@
             document.getElementById('totalAmount').textContent = formatCurrency(total);
         }
 
-                function updateContractorCalculation() {
+        function updateContractorCalculation() {
             const rate = parseFloat(document.getElementById('contractorRate').value) || 0;
             const quantity = parseFloat(document.getElementById('contractorQuantity').value) || 0;
             const total = rate * quantity;
@@ -4509,6 +5454,9 @@
 
         // Initialize debounced search
         const debouncedRenderProjects = debounce(renderProjects, 300);
+        const debouncedRenderCompanies = debounce(renderCompanies, 300);
+        const debouncedRenderContractors = debounce(renderContractors, 300);
+        const debouncedRenderWorkers = debounce(renderWorkers, 300);
 
         // Make functions globally available
         window.openProject = openProject;
@@ -4582,4 +5530,3 @@
     </script>
 </body>
 </html>
-
